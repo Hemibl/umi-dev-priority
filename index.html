@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; color: #111; direction: rtl; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 20px; }
+  .decision { background: #EFF6FF; border-right: 4px solid #3B82F6; padding: 12px 16px; margin-bottom: 24px; font-size: 14px; border-radius: 4px; }
+  .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #888; font-weight: bold; margin-bottom: 8px; margin-top: 28px; }
+  .task { border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+  .task.current { border-right: 4px solid #10B981; }
+  .task.next    { border-right: 4px solid #3B82F6; }
+  .task.waiting { border-right: 4px solid #D1D5DB; opacity: 0.7; }
+  .task-title { font-size: 16px; font-weight: bold; margin-bottom: 2px; }
+  .task-sub { font-size: 12px; color: #666; margin-bottom: 10px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+  .t-jira  { background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; }
+  .t-green { background: #D1FAE5; color: #065F46; }
+  .t-blue  { background: #DBEAFE; color: #1E40AF; }
+  .t-yellow{ background: #FEF3C7; color: #92400E; }
+  .t-gray  { background: #F3F4F6; color: #6B7280; }
+  .t-red   { background: #FEE2E2; color: #991B1B; }
+  .t-purple{ background: #EDE9FE; color: #5B21B6; }
+  .cols { display: flex; gap: 20px; border-top: 1px solid #F3F4F6; padding-top: 12px; }
+  .col { flex: 1; }
+  .col-title { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 6px; }
+  .col p { font-size: 13px; color: #374151; line-height: 1.7; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { font-size: 13px; color: #374151; padding: 2px 18px 2px 0; position: relative; }
+  ul.checks li::before { content: '✓'; position: absolute; right: 0; color: #10B981; font-weight: bold; }
+  .bugs-note { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #92400E; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<h1>תעדוף משימות פיתוח - מירי</h1>
+<div class="meta">ISUZUAI | UMI Project | עודכן 18.3.2026 | הגשה: 31.3</div>
+
+<div class="decision">
+  <strong>החלטת תעדוף מוסכמת:</strong> קודם כל להתמקד במשימות החדשות בסקופ ה-Change Order. הבאגים שמצאה שרה ממתינים - חלקם עשויים להיפתר כתוצאה ישירה מהפיצ'רים החדשים.
+</div>
+
+<div class="section-label">משימה נוכחית</div>
+
+<div class="task current">
+  <div class="task-title">1 · Character Counting &amp; Cost Monitoring</div>
+  <div class="task-sub">ספירת תווים ולוגים לניטור עלות Azure TTS</div>
+  <div class="tags">
+    <span class="tag t-jira"><a href="https://200apps.atlassian.net/browse/UMI-82" style="color:inherit;text-decoration:none;">UMI-82</a></span>
+    <span class="tag t-yellow">תלוי: UMI-81 (הושלם)</span>
+    <span class="tag t-blue">S</span>
+    <span class="tag t-green">Epic: Voice Engine Upgrade</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">הערך</div>
+      <p>Azure מחייבת לפי תו. בלי מעקב אנחנו עיוורים לעלות בפועל - נדע רק כשמגיעה חשבונית. מעקב מאפשר לזהות חריגות מוקדם.</p>
+    </div>
+    <div class="col">
+      <div class="col-title">מה מקבלים</div>
+      <ul class="checks">
+        <li>לוג <code>AzureTTS-Cost</code> לכל קריאה</li>
+        <li>per-request + cumulative session</li>
+        <li>בסיס לניטור עלות עתידי</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">משימות הבאות - לפי סדר עדיפות</div>
+
+<div class="task next">
+  <div class="task-title">2 · Hebrew Sentence Segmenter</div>
+  <div class="task-sub">פיצול תשובת Inpris למשפטים לפני שליחה ל-TTS</div>
+  <div class="tags">
+    <span class="tag t-jira"><a href="https://200apps.atlassian.net/browse/UMI-95" style="color:inherit;text-decoration:none;">UMI-95</a></span>
+    <span class="tag t-green">עצמאי</span>
+    <span class="tag t-blue">S</span>
+    <span class="tag t-purple">Epic: Sentence Pipeline UMI-74</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">הערך</div>
+      <p>אבן יסוד לכל pipeline ההקראה הרצופה. בלעדיה אי אפשר להתחיל לנגן לפני שמגיעה כל התשובה - שזה הבעיה המרכזית שגורמת ל-8-15 שניות המתנה.</p>
+    </div>
+    <div class="col">
+      <div class="col-title">מה מקבלים</div>
+      <ul class="checks">
+        <li>Hebrew text → List&lt;String&gt; של משפטים</li>
+        <li>מניח את הבסיס למשימה 3</li>
+        <li>עצמאי - אפשר להתחיל מיד</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="task next">
+  <div class="task-title">3 · Sentence Queue &amp; Prefetch Pipeline</div>
+  <div class="task-sub">הקראה רציפה משפט-משפט עם prefetch ו-ExoPlayer</div>
+  <div class="tags">
+    <span class="tag t-jira"><a href="https://200apps.atlassian.net/browse/UMI-96" style="color:inherit;text-decoration:none;">UMI-96</a></span>
+    <span class="tag t-yellow">תלוי: UMI-81 + UMI-95</span>
+    <span class="tag t-blue">M</span>
+    <span class="tag t-purple">Epic: Sentence Pipeline UMI-74</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">הערך</div>
+      <p>המשימה שמורידה את ה-latency מ-8-15 שניות ל-2.5-4 שניות. הנהג שומע את המשפט הראשון בזמן שהשאר מוכן ברקע.</p>
+    </div>
+    <div class="col">
+      <div class="col-title">מה מקבלים</div>
+      <ul class="checks">
+        <li>המשפט הראשון מתנגן תוך ~1s</li>
+        <li>אין הפסקות בין משפטים</li>
+        <li>ביטול מיידי בשאלה חדשה</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="task next">
+  <div class="task-title">4 · Thinking Indication - Earcon + Text + Animation</div>
+  <div class="task-sub">משוב ויזואלי וקולי בזמן שהאפליקציה "חושבת"</div>
+  <div class="tags">
+    <span class="tag t-jira"><a href="https://200apps.atlassian.net/browse/UMI-97" style="color:inherit;text-decoration:none;">UMI-97</a></span>
+    <span class="tag t-green">עצמאי</span>
+    <span class="tag t-blue">S</span>
+    <span class="tag t-green">עיצוב מוכן - מעיין</span>
+    <span class="tag t-purple">Epic: UX Feedback UMI-75</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">הערך</div>
+      <p>כרגע יש שקט מוחלט בזמן ההמתנה - הנהג לא יודע אם האפליקציה קלטה אותו. זו אחת הסיבות העיקריות לנטישה. משוב מיידי = אמון בכלי.</p>
+    </div>
+    <div class="col">
+      <div class="col-title">מה מקבלים</div>
+      <ul class="checks">
+        <li>צליל "קיבלתי" תוך 300ms</li>
+        <li>"מחפש תשובה..." + אנימציה</li>
+        <li>חוויה שמרגישה responsive</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="task next">
+  <div class="task-title">5 · Suggestion Bubbles - Example Questions</div>
+  <div class="task-sub">3-4 בועות שאלה לדוגמה במסך הראשי</div>
+  <div class="tags">
+    <span class="tag t-jira"><a href="https://200apps.atlassian.net/browse/UMI-98" style="color:inherit;text-decoration:none;">UMI-98</a></span>
+    <span class="tag t-yellow">תלוי: עיצוב מעיין (מוכן)</span>
+    <span class="tag t-blue">S</span>
+    <span class="tag t-purple">Epic: UX Feedback UMI-75</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">הערך</div>
+      <p>הנהג לא יודע מה אפשר לשאול - ולכן לא שואל. בועות הצעה הן ה-onboarding הטוב ביותר לכלי קולי.</p>
+    </div>
+    <div class="col">
+      <div class="col-title">מה מקבלים</div>
+      <ul class="checks">
+        <li>גילוי - הנהג מבין מה האפליקציה יודעת</li>
+        <li>נגישות - אפשר להפעיל בלחיצה</li>
+        <li>תוכן placeholder עד פגישה עם גלי</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="task next">
+  <div class="task-title">6 · Reset Conversation ID on App Open</div>
+  <div class="task-sub">UUID7 חדש בכל פתיחת אפליקציה</div>
+  <div class="tags">
+    <span class="tag t-jira"><a href="https://200apps.atlassian.net/browse/UMI-99" style="color:inherit;text-decoration:none;">UMI-99</a></span>
+    <span class="tag t-green">עצמאי</span>
+    <span class="tag t-blue">XS</span>
+    <span class="tag t-purple">Epic: Conversation Stability UMI-76</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">הערך</div>
+      <p>ה-conversation_id נצבר לאורך ימים - Inpris "זוכרים" שאלות ישנות ו-context מתבלבל. Reset = כל שיחה נקייה ומדויקת.</p>
+    </div>
+    <div class="col">
+      <div class="col-title">מה מקבלים</div>
+      <ul class="checks">
+        <li>תשובות מדויקות יותר - context נקי</li>
+        <li>XS - שינוי של כמה שורות קוד</li>
+        <li>ניתן להתחיל בכל שלב</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">באגים - ממתינים</div>
+
+<div class="bugs-note">
+  <strong>החלטת תעדוף:</strong> הבאגים ממתינים עד שהפיצ'רים החדשים יהיו מוכנים. חלקם עשויים להיפתר מעצמם. אם לא - יטופלו בשלב האינטגרציה (22.3-30.3).
+</div>
+
+<div class="task waiting">
+  <div class="task-title">B1 · Hebrew speech displayed as English text</div>
+  <div class="task-sub">דיבור עברי מתומלל ומוצג כטקסט אנגלי על המסך</div>
+  <div class="tags">
+    <span class="tag t-jira"><a href="https://200apps.atlassian.net/browse/UMI-86" style="color:inherit;text-decoration:none;">UMI-86</a></span>
+    <span class="tag t-gray">ממתין</span>
+    <span class="tag t-yellow">דווח: שרה, 15.3</span>
+  </div>
+</div>
+
+<div class="task waiting">
+  <div class="task-title">B2 · App can't understand user with background noise</div>
+  <div class="task-sub">אי-הבנה בסביבה רועשת</div>
+  <div class="tags">
+    <span class="tag t-jira"><a href="https://200apps.atlassian.net/browse/UMI-94" style="color:inherit;text-decoration:none;">UMI-94</a></span>
+    <span class="tag t-gray">ממתין</span>
+    <span class="tag t-red">מחוץ לסקופ Change Order</span>
+    <span class="tag t-yellow">דווח: שרה, 15.3</span>
+  </div>
+</div>
+
+</body>
+</html>
